@@ -76,3 +76,21 @@ function sortearAmigo() {
 
     // actualizarListaAmigos();
 }
+
+// Función para permitir agregar con la tecla Enter
+document.addEventListener('DOMContentLoaded', function() {
+    const input = document.getElementById('amigo');
+    
+    input.addEventListener('keypress', function(event) {
+        if (event.key === 'Enter') {
+            agregarAmigo();
+        }
+    });
+});
+
+// Función adicional para reiniciar la lista (opcional)
+function reiniciarLista() {
+    listaAmigos = [];
+    actualizarListaAmigos();
+    document.getElementById('resultado').innerHTML = '';
+}
